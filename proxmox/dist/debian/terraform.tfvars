@@ -1,7 +1,7 @@
 snippet_store = "proxmox"
 
 servers = {
-    "debian-499" = {
+    "uoss" = {
         vmid = 499
         node = "pve-38"
         template = 400
