@@ -50,7 +50,14 @@ variable "servers" {
       vlan = optional(number)
     }),{})
     // ACCOUNT
-    username = optional(string, "admin")
+    users = optional(map(object({
+      shell = optional(string, "bash")
+      groups = optional(list(string),[])
+      lock_passwd = optional(bool, true)
+      ssh_authorized_keys = optional(list(string), [
+        "~/.ssh/id_ed25519"
+      ])
+    })), {})
     packages = optional(list(string), [])
     runcmd = optional(list(string), [])
   }))

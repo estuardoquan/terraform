@@ -28,7 +28,7 @@ resource "proxmox_virtual_environment_file" "user_data" {
     file_name = "cloud-init-${each.key}.yaml"
     data = templatefile("${path.module}/templates/user.yaml.tftpl", {
       hostname            = each.value.domain == "" ? each.key : "${each.key}.${each.value.domain}" 
-      username            = each.value.username
+      users               = each.value.users
       nameservers         = each.value.nameservers
       swap                = each.value.swap_size
       mounts              = local.mounts[each.key]
