@@ -35,6 +35,11 @@ servers = {
         packages = [
             "podman",
         ]
+        users = {
+            admin = {
+                groups = ["sudo"]
+            }
+        }
     }
 }
 

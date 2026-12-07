@@ -45,6 +45,11 @@ servers = {
             "rc-update add docker default",
             "rc-service docker start",
         ]
+        users = {
+            admin = {
+                groups = ["docker", "wheel"]
+            }
+        }
     }
 }
 

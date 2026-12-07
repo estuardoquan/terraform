@@ -15,6 +15,13 @@ locals {
       ]
     ]...)
   }
+  users = {
+    for name, server in var.servers : name => {
+      for user, o in server.users : user => merge(o, {
+        ssh_authorized_keys = [for k in o.ssh_authorized_keys : chomp(file(pathexpand("${k}.pub")))]
+      })
+    }
+  }
 }
 
 resource "proxmox_virtual_environment_file" "user_data" {
@@ -28,7 +35,7 @@ resource "proxmox_virtual_environment_file" "user_data" {
     file_name = "cloud-init-${each.key}.yaml"
     data = templatefile("${path.module}/templates/user.yaml.tftpl", {
       hostname            = each.value.domain == "" ? each.key : "${each.key}.${each.value.domain}" 
-      users               = each.value.users
+      users               = local.users[each.key]
       nameservers         = each.value.nameservers
       swap                = each.value.swap_size
       mounts              = local.mounts[each.key]

@@ -3,14 +3,19 @@ hostname: ${hostname}
 fqdn: ${hostname}
 manage_etc_hosts: true
 
+%{ if length(users) > 0 ~}
 users:
-  - name: ${username}
-    groups: [sudo]
-    shell: /bin/bash
+%{ for name, user in users ~}
+  - name: ${name}
+    groups: ${jsonencode(user.groups)}
+    shell: ${startswith(user.shell, "/") ? user.shell : "/bin/${user.shell}"}
+%{ if contains(user.groups, "sudo") ~}
     sudo: "ALL=(ALL) NOPASSWD:ALL"
-    lock_passwd: true
-    ssh_authorized_keys:
-      - ${ssh_public_key}
+%{ endif ~}
+    lock_passwd: ${user.lock_passwd}
+    ssh_authorized_keys: ${jsonencode(user.ssh_authorized_keys)}
+%{ endfor ~}
+%{ endif ~}
 
 %{ if swap != "" ~}
 swap:
@@ -31,18 +36,22 @@ write_files:
 %{ for ns in nameservers ~}
       nameserver ${ns}
 %{ endfor ~}
-  - path: /home/${username}/.ssh/id_ed25519
+%{ for name, user in users ~}
+%{ if contains(user.groups, "sudo") ~}
+  - path: /home/${name}/.ssh/id_ed25519
     permissions: "0600"
-    owner: ${username}:${username}
+    owner: ${name}:${name}
     defer: true
     content: |
       ${indent(6, github_private_key)}
-  - path: /home/${username}/.ssh/id_ed25519.pub
+  - path: /home/${name}/.ssh/id_ed25519.pub
     permissions: "0644"
-    owner: ${username}:${username}
+    owner: ${name}:${name}
     defer: true
     content: |
       ${github_public_key}
+%{ endif ~}
+%{ endfor ~}
 
 package_update: true
 
