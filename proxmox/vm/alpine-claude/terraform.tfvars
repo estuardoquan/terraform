@@ -38,7 +38,9 @@ servers = {
            "libstdc++", 
            "ripgrep"
         ]
-        runcmd = []
+        runcmd = [
+            "su claude -c 'curl -fsSL https://claude.ai/install.sh | bash'"
+        ]
         users = {
             admin = {
                 groups = ["wheel"]
