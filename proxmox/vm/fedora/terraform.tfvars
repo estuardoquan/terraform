@@ -1,8 +1,8 @@
 snippet_store = "proxmox"
 
 servers = {
-    test = {
-        vmid = 301
+    dev = {
+        vmid = 398
         node = "pve-38"
         template = 399
         memory = 4096
@@ -25,11 +25,11 @@ servers = {
         cpu = {
             cores = 2
         }
-        address = "10.255.255.39"
-        nameservers = ["10.255.255.254"]
+        address = "10.10.0.78"
+        nameservers = ["10.10.0.254"]
         net = {
-            bridge = "vxlan0"
-            gateway = "10.255.255.254"
+            bridge = "vmbr0"
+            gateway = "10.10.0.254"
         }
         users = {
             admin = {
