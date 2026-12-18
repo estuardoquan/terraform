@@ -13,6 +13,9 @@ users:
     sudo: "ALL=(ALL) NOPASSWD:ALL"
 %{ endif ~}
     lock_passwd: ${user.lock_passwd}
+%{ if user.hashed_passwd != null ~}
+    hashed_passwd: ${jsonencode(user.hashed_passwd)}
+%{ endif ~}
     ssh_authorized_keys: ${jsonencode(user.ssh_authorized_keys)}
 %{ endfor ~}
 %{ endif ~}

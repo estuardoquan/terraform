@@ -19,6 +19,8 @@ locals {
     for name, server in var.servers : name => {
       for user, o in server.users : user => merge(o, {
         ssh_authorized_keys = [for k in o.ssh_authorized_keys : chomp(file(pathexpand("${k}.pub")))]
+        hashed_passwd       = o.hashed_passwd_file == null ? null : chomp(file(pathexpand(o.hashed_passwd_file)))
+        lock_passwd         = o.hashed_passwd_file == null
       })
     }
   }
