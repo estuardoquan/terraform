@@ -53,9 +53,11 @@ servers = {
         users = {
             admin = {
                 groups = ["docker", "wheel"]
+                hashed_passwd_file = ".secrets/admin-passwd"
+            }
+            claude = {
                 hashed_passwd_file = ".secrets/claude-passwd"
             }
-            claude = {}
         }
     }
 }
