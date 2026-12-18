@@ -54,6 +54,7 @@ variable "servers" {
       shell = optional(string, "bash")
       groups = optional(list(string),[])
       lock_passwd = optional(bool, true)
+      hashed_passwd_file = optional(string)
       ssh_authorized_keys = optional(list(string), [
         "~/.ssh/id_ed25519"
       ])

@@ -2,9 +2,9 @@ snippet_store = "proxmox"
 
 servers = {
     dev = {
-        vmid = 398
+        vmid = 301
         node = "pve-38"
-        template = 399
+        template = 300
         memory = 4096
         disks = {
             "scsi0" = {
