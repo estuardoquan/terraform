@@ -1,0 +1,63 @@
+#cloud-config
+hostname: ${hostname}
+fqdn: ${hostname}
+manage_etc_hosts: true
+
+%{ if length(users) > 0 ~}
+users:
+%{ for name, user in users ~}
+  - name: ${name}
+    groups: ${jsonencode(user.groups)}
+    shell: ${startswith(user.shell, "/") ? user.shell : "/bin/${user.shell}"}
+%{ if contains(user.groups, "wheel") ~}
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+%{ endif ~}
+    lock_passwd: ${user.lock_passwd}
+    ssh_authorized_keys: ${jsonencode(user.ssh_authorized_keys)}
+%{ endfor ~}
+%{ endif ~}
+
+%{ if swap != "" ~}
+swap:
+  filename: /swapfile
+  size: ${swap}
+  maxsize: ${swap}
+%{ endif ~}
+
+%{ if length(mounts) > 0 ~}
+mounts: ${jsonencode(mounts)}
+%{ endif ~}
+
+%{ if length([for name, user in users : name if contains(user.groups, "wheel")]) > 0 ~}
+write_files:
+%{ for name, user in users ~}
+%{ if contains(user.groups, "wheel") ~}
+  - path: /home/${name}/.ssh/id_ed25519
+    permissions: "0600"
+    owner: ${name}:${name}
+    defer: true
+    content: |
+      ${indent(6, github_private_key)}
+  - path: /home/${name}/.ssh/id_ed25519.pub
+    permissions: "0644"
+    owner: ${name}:${name}
+    defer: true
+    content: |
+      ${github_public_key}
+%{ endif ~}
+%{ endfor ~}
+%{ endif ~}
+
+package_update: true
+
+%{ if length(bootcmd) > 0 ~}
+bootcmd: ${jsonencode(bootcmd)}
+%{ endif ~}
+
+%{ if length(packages) > 0 ~}
+packages: ${jsonencode(packages)}
+%{ endif ~}
+
+%{ if length(runcmd) > 0 ~}
+runcmd: ${jsonencode(runcmd)}
+%{ endif ~}
