@@ -1,7 +1,7 @@
 snippet_store = "proxmox"
 
 servers = {
-    "bkup-0" = {
+    test = {
         vmid = 301
         node = "pve-38"
         template = 399
@@ -28,7 +28,7 @@ servers = {
         address = "10.255.255.39"
         nameservers = ["10.255.255.254"]
         net = {
-            bridge = "vmbr0"
+            bridge = "vxlan0"
             gateway = "10.255.255.254"
         }
         users = {

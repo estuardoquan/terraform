@@ -58,6 +58,6 @@ bootcmd: ${jsonencode(bootcmd)}
 packages: ${jsonencode(packages)}
 %{ endif ~}
 
-%{ if length(runcmd) > 0 ~}
-runcmd: ${jsonencode(runcmd)}
+%{ if length(mounts) > 0 || length(runcmd) > 0 ~}
+runcmd: ${jsonencode(concat([for m in mounts : "restorecon -R ${m[1]}"], runcmd))}
 %{ endif ~}
