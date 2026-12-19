@@ -22,13 +22,13 @@ servers = {
                 size = 8
             }
             "scsi1" = {
-                size = 56
+                size = 24
                 lvm = {
                     vg = "vg1"
                     lv = {
                         "lv_home" = {
                             mount = "/home"
-                            size = "50%"
+                            size = "33%"
                         }
                         "lv_docker" = {
                             mount = "/var/lib/docker"
