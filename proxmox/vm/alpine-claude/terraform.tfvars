@@ -48,7 +48,11 @@ servers = {
         runcmd = [
             "rc-update add docker default",
             "rc-service docker start",
-            "su claude -c 'curl -fsSL https://claude.ai/install.sh | bash'"
+            "su admin -c 'mkdir -p /home/claude/.config/rc/runlevels/default'",
+            "su admin -c 'ln -sf /etc/user/init.d/dbus /etc/user/init.d/pipewire /etc/user/init.d/pipewire-pulse /etc/user/init.d/wireplumber /home/claude/.config/rc/runlevels/default/'",
+            "su claude -c 'curl -fsSL https://claude.ai/install.sh | bash'",
+            "su claude -c 'mkdir -p /home/claude/.config/rc/runlevels/default'",
+            "su claude -c 'ln -sf /etc/user/init.d/dbus /etc/user/init.d/pipewire /etc/user/init.d/pipewire-pulse /etc/user/init.d/wireplumber /home/claude/.config/rc/runlevels/default/'"
         ]
         users = {
             admin = {
