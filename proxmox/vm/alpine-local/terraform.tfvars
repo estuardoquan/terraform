@@ -10,7 +10,7 @@ servers = {
             cores = 2
         }
         address = "10.10.0.1"
-        nameservers = ["10.10.0.254"]
+        nameservers = ["10.10.20.20"]
         net = {
             bridge = "vmbr0"
             gateway = "10.10.0.254"

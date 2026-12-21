@@ -10,11 +10,11 @@ servers = {
             cores = 2
         }
         domain = "public"
-        address = "10.255.255.79"
-        nameservers = ["10.255.255.254"]
+        address = "10.10.0.79"
+        nameservers = ["10.10.0.254"]
         net = {
-            bridge = "vxlan0"
-            gateway = "10.255.255.254"
+            bridge = "vmbr0"
+            gateway = "10.10.0.254"
         }
         datastore = "local-lvm"
         disks = {
@@ -43,7 +43,8 @@ servers = {
             "docker-cli-compose",
             "libgcc", 
             "libstdc++", 
-            "ripgrep"
+            "ripgrep",
+            "iperf3"
         ]
         runcmd = [
             "rc-update add docker default",
