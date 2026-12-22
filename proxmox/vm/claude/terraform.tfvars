@@ -1,7 +1,7 @@
 snippet_store = "proxmox"
 
 servers = {
-    "claud-ia" = {
+    "claude" = {
         vmid = 799
         node = "pve-38"
         template = 310
@@ -40,13 +40,14 @@ servers = {
         }
         packages = [
             "docker",
-            "docker-cli-compose",
+            "docker-compose",
             "libgcc", 
             "libstdc++", 
             "ripgrep",
             "iperf3"
         ]
         runcmd = [
+            "systemctl enable --now docker",
             "su admin -c 'curl -fsSL https://claude.ai/install.sh | bash'",
         ]
         users = {
