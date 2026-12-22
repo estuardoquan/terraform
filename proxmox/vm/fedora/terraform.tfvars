@@ -1,4 +1,5 @@
-snippet_store = "proxmox"
+snippet_store = "local"
+snippet_node = "pve-38"
 
 servers = {
     dev = {
