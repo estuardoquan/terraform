@@ -9,6 +9,9 @@ users:
   - name: ${name}
     groups: ${jsonencode(user.groups)}
     shell: ${startswith(user.shell, "/") ? user.shell : "/bin/${user.shell}"}
+%{ if contains(user.groups, "wheel") ~}
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+%{ endif ~}
     lock_passwd: ${user.lock_passwd}
 %{ if user.hashed_passwd != null ~}
     hashed_passwd: ${jsonencode(user.hashed_passwd)}
@@ -48,11 +51,6 @@ write_files:
 %{ endfor ~}
 %{ endif ~}
 
-manage_resolv_conf: true
-
-resolv_conf:
-  nameservers: ${jsonencode(nameservers)}
-
 package_update: true
 
 %{ if length(bootcmd) > 0 ~}
@@ -63,6 +61,6 @@ bootcmd: ${jsonencode(bootcmd)}
 packages: ${jsonencode(packages)}
 %{ endif ~}
 
-%{ if length(runcmd) > 0 ~}
-runcmd: ${jsonencode(runcmd)}
+%{ if length(mounts) > 0 || length(runcmd) > 0 ~}
+runcmd: ${jsonencode(concat([for m in mounts : "restorecon -R ${m[1]}"], runcmd))}
 %{ endif ~}
