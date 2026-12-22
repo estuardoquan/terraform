@@ -45,7 +45,6 @@ servers = {
             "libgcc", 
             "libstdc++", 
             "ripgrep",
-            "spice-vdagent"
         ]
         runcmd = [
             "systemctl enable --now docker",
