@@ -55,7 +55,7 @@ variable "servers" {
       groups = optional(list(string),[])
       hashed_passwd_file = optional(string)
       ssh_authorized_keys = optional(list(string), [
-        "~/.ssh/id_ed25519"
+        "~/.ssh/id_workstation"
       ])
     })), {})
     packages = optional(list(string), [])
