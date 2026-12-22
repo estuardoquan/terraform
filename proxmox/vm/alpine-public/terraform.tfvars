@@ -1,4 +1,4 @@
-snippet_store = "local"
+snippet_store = "proxmox"
 
 servers = {
     "edge-proxy" = {
