@@ -3,8 +3,8 @@ snippet_store = "proxmox"
 servers = {
     "claud-ia" = {
         vmid = 799
-        node = "pve-39"
-        template = 210
+        node = "pve-38"
+        template = 310
         memory = 4096
         cpu = {
             cores = 2
@@ -19,7 +19,7 @@ servers = {
         datastore = "local-lvm"
         disks = {
             "scsi0" = {
-                size = 8
+                size = 12
             }
             "scsi1" = {
                 size = 24
@@ -28,7 +28,7 @@ servers = {
                     lv = {
                         "lv_home" = {
                             mount = "/home"
-                            size = "33%"
+                            size = "50%"
                         }
                         "lv_docker" = {
                             mount = "/var/lib/docker"
@@ -47,35 +47,22 @@ servers = {
             "iperf3"
         ]
         runcmd = [
-            "rc-update add docker default",
-            "rc-service docker start",
-            "su admin -c 'mkdir -p ~/.config/rc/runlevels/default'",
-            "su admin -c 'ln -sf /etc/user/init.d/dbus /etc/user/init.d/pipewire /etc/user/init.d/pipewire-pulse /etc/user/init.d/wireplumber ~/.config/rc/runlevels/default/'",
-            "su claude -c 'curl -fsSL https://claude.ai/install.sh | bash'",
-            "su claude -c 'mkdir -p ~/.config/rc/runlevels/default'",
-            "su claude -c 'ln -sf /etc/user/init.d/dbus /etc/user/init.d/pipewire /etc/user/init.d/pipewire-pulse /etc/user/init.d/wireplumber ~/.config/rc/runlevels/default/'"
+            "su admin -c 'curl -fsSL https://claude.ai/install.sh | bash'",
         ]
         users = {
             admin = {
                 groups = ["docker", "wheel"]
                 hashed_passwd_file = ".secrets/admin-passwd"
             }
-            claude = {
-                hashed_passwd_file = ".secrets/claude-passwd"
-            }
         }
     }
 }
 
 default_packages = [
-    "build-base",
-    "clang-extra-tools",
     "git",
-    "lua-language-server",
     "neovim",
     "nodejs",
     "npm",
     "stow",
     "tmux",
-    "tree-sitter-cli",
 ]
