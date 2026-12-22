@@ -44,7 +44,7 @@ servers = {
             "libgcc", 
             "libstdc++", 
             "ripgrep",
-            "iperf3"
+            "spice-vdagent"
         ]
         runcmd = [
             "systemctl enable --now docker",
@@ -66,4 +66,5 @@ default_packages = [
     "npm",
     "stow",
     "tmux",
+    "iperf3"
 ]
