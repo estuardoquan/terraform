@@ -11,6 +11,7 @@ resource "proxmox_virtual_environment_vm" "default" {
     vm_id     = each.value.template
     node_name = each.value.node
     full      = true
+    datastore_id = each.value.datastore
   }
 
   cpu {
