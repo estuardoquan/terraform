@@ -3,7 +3,7 @@ snippet_node = "pve-38"
 
 servers = {
     "claude" = {
-        vmid = 799
+        vmid = 319
         node = "pve-38"
         template = 310
         memory = 4096
