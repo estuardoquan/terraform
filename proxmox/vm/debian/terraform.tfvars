@@ -8,6 +8,7 @@ servers = {
         template = 400
         memory = 4096
         swap_size = "2G"
+        datastore = "vm"
         disks = {
             "scsi0" = {
                 size = 15
