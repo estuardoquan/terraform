@@ -26,6 +26,13 @@ servers = {
         cpu = {
             cores = 2
         }
+        vga = "none"
+        pci = {
+            "hostpci0" = {
+                id = "0000:06:00"
+                rom = "d300-2-uefi.rom"
+            }
+        }
         address = "10.10.0.78"
         nameservers = ["10.10.0.254"]
         net = {

@@ -35,6 +35,24 @@ resource "proxmox_virtual_environment_vm" "default" {
     }
   }
   
+  dynamic "vga" {
+    for_each = each.value.vga[*]
+    content {
+      type = vga.value
+    }
+  }
+
+  dynamic "hostpci" {
+    for_each = each.value.pci
+    content {
+      device   = hostpci.key
+      id       = hostpci.value.id
+      rom_file = hostpci.value.rom
+      pcie     = true
+      rombar   = true
+    }
+  }
+
   network_device {
     bridge  = each.value.net.bridge
     vlan_id = each.value.net.vlan

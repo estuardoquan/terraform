@@ -10,6 +10,11 @@ variable "servers" {
       cores = optional(number, 2)
       type = optional(string, "x86-64-v2-AES")
     }),{})
+    vga = optional(string)
+    pci = optional(map(object({
+      id = string
+      rom = optional(string)
+    })), {})
     datastore = optional(string, "local-lvm")
     disks = optional(map(object({
       size = optional(number, 2)
