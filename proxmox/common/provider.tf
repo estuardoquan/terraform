@@ -16,14 +16,6 @@ variable "proxmox_api_token" {
   sensitive = true
 }
 
-# root@pam password. Replaces the API token when set: Proxmox only accepts
-# hostpci with a raw device id or a ROM file from a root@pam login.
-variable "proxmox_password" {
-  type      = string
-  sensitive = true
-  default   = ""
-}
-
 variable "proxmox_ssh_user" {
   type    = string
   default = "root"
@@ -31,9 +23,7 @@ variable "proxmox_ssh_user" {
 
 provider "proxmox" {
   endpoint  = var.proxmox_api_url
-  api_token = var.proxmox_password == "" ? var.proxmox_api_token : null
-  username  = var.proxmox_password == "" ? null : "root@pam"
-  password  = var.proxmox_password == "" ? null : var.proxmox_password
+  api_token = var.proxmox_api_token
   insecure  = true
 
   # Snippets are uploaded over SFTP, not the HTTP API — a PAM account is
