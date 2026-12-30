@@ -11,19 +11,19 @@ servers = {
             cores = 2
         }
         domain = "public"
-        address = "10.10.0.79"
-        nameservers = ["10.10.0.254"]
+        address = "10.255.255.79"
+        nameservers = ["10.255.255.254"]
         net = {
-            bridge = "vmbr0"
-            gateway = "10.10.0.254"
+            bridge = "vxlan0"
+            gateway = "10.255.255.254"
         }
-        datastore = "local-lvm"
+        #datastore = "local-lvm"
         disks = {
             "scsi0" = {
                 size = 12
             }
             "scsi1" = {
-                size = 24
+                size = 32
                 lvm = {
                     vg = "vg1"
                     lv = {
@@ -53,7 +53,7 @@ servers = {
         users = {
             admin = {
                 groups = ["docker", "wheel"]
-                hashed_passwd_file = ".secrets/admin-passwd"
+                hashed_passwd_file = "~/.secrets/admin-passwd"
             }
         }
     }

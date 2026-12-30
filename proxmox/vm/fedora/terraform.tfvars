@@ -3,38 +3,52 @@ snippet_node = "pve-38"
 
 servers = {
     dev = {
-        vmid = 301
+        vmid = 311
         node = "pve-38"
-        template = 300
-        memory = 4096
-        disks = {
-            "scsi0" = {
-                size = 8
-            }
-            "scsi1" = {
-                size = 16
-                lvm = {
-                    vg = "vg1"
-                    lv = {
-                        "lv_home" = {
-                            mount = "/home"
-                        }
-                    }
-                }
-            }
-        }
+        template = 310
+        memory = 8192
         cpu = {
-            cores = 2
+            cores = 4
         }
-        address = "10.10.0.78"
+        address = "10.10.0.79"
         nameservers = ["10.10.0.254"]
         net = {
             bridge = "vmbr0"
             gateway = "10.10.0.254"
         }
+        # datastore = ""
+        disks = {
+            "scsi0" = {
+                size = 12
+            }
+            "scsi1" = {
+                size = 32
+                lvm = {
+                    vg = "vg1"
+                    lv = {
+                        "lv_home" = {
+                            mount = "/home"
+                            size = "100%"
+                        }
+                        "lv_docker" = {
+                            mount = "/var/lib/docker"
+                            size = "25%"
+                        }                   
+                    }
+                }
+            }
+        }
+       packages = [
+            "docker",
+            "docker-compose",
+        ]
+        runcmd = [
+            "systemctl enable --now docker",
+        ]
         users = {
             admin = {
-                groups = ["wheel"]
+                groups = ["docker", "wheel"]
+                hashed_passwd_file = "~/.secrets/admin-passwd"
             }
         }
     }
@@ -44,7 +58,9 @@ default_packages = [
     "git",
     "neovim",
     "nodejs",
+    "npm",
     "stow",
     "tmux",
-    "unzip",
+    "iperf3"
 ]
+
