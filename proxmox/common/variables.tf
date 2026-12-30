@@ -83,6 +83,11 @@ variable "snippet_node" {
   default = "pve-39"
 }
 
+variable "cloudinit_store" {
+  type = string
+  default = "local-lvm"
+}
+
 variable "default_packages" {
   type = list(string)
   default = []

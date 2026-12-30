@@ -1,4 +1,5 @@
 snippet_store = "proxmox"
+cloudinit_store = "proxmox"
 
 servers = {
     "edge-proxy" = {

@@ -43,7 +43,7 @@ resource "proxmox_virtual_environment_vm" "default" {
   }
 
   initialization {
-    datastore_id = each.value.datastore
+    datastore_id = var.cloudinit_store
 
     ip_config {
       ipv4 {
