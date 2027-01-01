@@ -2,13 +2,13 @@ snippet_store = "proxmox"
 cloudinit_store = "proxmox"
 
 servers = {
-    "lan-core" = {
+    core = {
         vmid = 201
         node = "pve-39"
         template = 200
-        memory = 2048
+        memory = 4096
         cpu = {
-            cores = 2
+            cores = 4
         }
         address = "10.10.0.1"
         nameservers = ["10.10.20.20"]
@@ -18,10 +18,10 @@ servers = {
         }
         datastore = "vm"
         disks = {
-            "scsi0" = {
-                size = 4
+            scsi0 = {
+                size = 8
             }
-            "scsi1" = {
+            scsi1 = {
                 size = 8
                 lvm = {
                     vg = "vg1"
@@ -32,6 +32,26 @@ servers = {
                         }
                         "lv_docker" = {
                             mount = "/var/lib/docker"
+                            size = "100%"
+                        }
+                    }
+                }
+            }
+            scsi2 = {
+                size = 240
+                lvm = {
+                    vg = "vg1"
+                    lv = {
+                        "lv_home" = {
+                            mount = "/home"
+                            size = "10%"
+                        }
+                        "lv_docker" = {
+                            mount = "/var/lib/docker"
+                            size = "10%"
+                        }
+                        "lv_media" = {
+                            mount = "/mnt/media"
                             size = "100%"
                         }
                     }
