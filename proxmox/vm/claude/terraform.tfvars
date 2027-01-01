@@ -7,9 +7,9 @@ servers = {
         vmid = 319
         node = "pve-38"
         template = 310
-        memory = 4096
+        memory = 8192
         cpu = {
-            cores = 2
+            cores = 4
         }
         domain = "public"
         address = "10.255.255.79"

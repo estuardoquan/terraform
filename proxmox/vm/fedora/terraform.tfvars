@@ -10,6 +10,7 @@ servers = {
         memory = 8192
         cpu = {
             cores = 4
+            type = "host"
         }
         address = "10.10.0.79"
         nameservers = ["10.10.0.254"]
@@ -20,7 +21,7 @@ servers = {
         # datastore = ""
         disks = {
             "scsi0" = {
-                size = 12
+                size = 16
             }
             "scsi1" = {
                 size = 32

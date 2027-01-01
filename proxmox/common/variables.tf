@@ -12,6 +12,7 @@ variable "servers" {
     }),{})
     datastore = optional(string, "local-lvm")
     disks = optional(map(object({
+      datastore = optional(string)
       size = optional(number, 2)
       lvm = optional(object({
         vg = optional(string, "vg0")

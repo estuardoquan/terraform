@@ -28,7 +28,7 @@ resource "proxmox_virtual_environment_vm" "default" {
     for_each = each.value.disks
     content {
       interface         = disk.key
-      datastore_id      = each.value.datastore
+      datastore_id      = disk.value.datastore != null ? disk.value.datastore : each.value.datastore
       size              = disk.value.size
       discard           = "on"
       ssd               = true
@@ -66,9 +66,9 @@ resource "proxmox_virtual_environment_vm" "default" {
   operating_system {
     type = "l26"
   }
-
   machine = "q35"
   bios    = "ovmf"
+  hotplug = "network,usb"
 
   efi_disk {
     datastore_id = each.value.datastore
