@@ -6,9 +6,9 @@ servers = {
         vmid = 201
         node = "pve-39"
         template = 200
-        memory = 4096
+        memory = 2048
         cpu = {
-            cores = 4
+            cores = 2
         }
         address = "10.10.0.1"
         nameservers = ["10.10.20.20"]
@@ -19,10 +19,10 @@ servers = {
         datastore = "vm"
         disks = {
             scsi0 = {
-                size = 16
+                size = 4
             }
             scsi1 = {
-                size = 48
+                size = 8
                 lvm = {
                     vg = "vg1"
                     lv = {
@@ -30,6 +30,14 @@ servers = {
                             mount = "/home"
                             size = "25%"
                         }
+                    }
+                }
+            }
+            scsi2 = {
+                size = 58
+                lvm = {
+                    vg = "vg2"
+                    lv = {
                         "lv_docker" = {
                             mount = "/var/lib/docker"
                             size = "100%"
@@ -37,7 +45,7 @@ servers = {
                     }
                 }
             }
-        }
+            }
         packages = [
             "docker",
             "docker-cli-compose",
