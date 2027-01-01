@@ -26,26 +26,18 @@ servers = {
                 lvm = {
                     vg = "vg1"
                     lv = {
-                        "lv_home" = {
+                        lv_home = {
                             mount = "/home"
                             size = "25%"
                         }
-                    }
-                }
-            }
-            scsi2 = {
-                size = 58
-                lvm = {
-                    vg = "vg2"
-                    lv = {
-                        "lv_docker" = {
+                        lv_docker = {
                             mount = "/var/lib/docker"
                             size = "100%"
                         }
                     }
                 }
             }
-            }
+        }
         packages = [
             "docker",
             "docker-cli-compose",
