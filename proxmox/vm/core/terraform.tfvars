@@ -19,16 +19,16 @@ servers = {
         datastore = "vm"
         disks = {
             scsi0 = {
-                size = 8
+                size = 16
             }
             scsi1 = {
-                size = 8
+                size = 40
                 lvm = {
                     vg = "vg1"
                     lv = {
                         "lv_home" = {
                             mount = "/home"
-                            size = "25%"
+                            size = "20%"
                         }
                         "lv_docker" = {
                             mount = "/var/lib/docker"
@@ -38,18 +38,10 @@ servers = {
                 }
             }
             scsi2 = {
-                size = 240
+                size = 200
                 lvm = {
-                    vg = "vg1"
+                    vg = "vg2"
                     lv = {
-                        "lv_home" = {
-                            mount = "/home"
-                            size = "10%"
-                        }
-                        "lv_docker" = {
-                            mount = "/var/lib/docker"
-                            size = "10%"
-                        }
                         "lv_media" = {
                             mount = "/mnt/media"
                             size = "100%"
